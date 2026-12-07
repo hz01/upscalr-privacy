@@ -148,7 +148,7 @@
 </header>
 
 <main>
-  <p class="updated">Last updated: December 2, 2026</p>
+  <p class="updated">Last updated: December 7, 2026</p>
 
   <!-- 1. Overview -->
   <div class="section">
@@ -257,6 +257,28 @@
     </p>
   </div>
 
+  <!-- 5b. Offer notifications and sale announcements -->
+  <div class="section">
+    <h2>Offer Notifications</h2>
+    <p>
+      We use <strong>Firebase Cloud Messaging</strong> to send an occasional notification when
+      "Remove ads" is on sale, and <strong>Firebase Remote Config</strong> to know whether a sale is
+      running so the app can announce it. These notifications are only about Upscalr's own offers.
+    </p>
+    <ul>
+      <li>On Android they are on unless you turn them off: in Settings &rarr; Offers &amp; discounts,
+        in Android's notification settings (the "Offers" channel), or by not allowing notifications.</li>
+      <li>On iPhone and iPad they are sent only if you say yes, and you can turn them off at any time
+        in Settings &rarr; Offers &amp; discounts or in iOS Settings.</li>
+      <li>People who removed ads do not receive them.</li>
+    </ul>
+    <p>
+      To deliver them, Firebase gives the app a notification token and subscribes it to a topic for
+      your platform and your phone's language (for example "offers_android_fr"). No photos, account,
+      name or contact details are involved.
+    </p>
+  </div>
+
   <!-- 6. Advertising -->
   <div class="section">
     <h2>Advertising</h2>
@@ -305,6 +327,7 @@
       <tr><td>Camera</td><td>Take a photo to enhance when you tap Camera. On Android your camera app takes the photo; on iOS the app asks for camera access. The photo stays on your device.</td></tr>
       <tr><td>Add to Photos (iOS) / Storage (Android 9 and older)</td><td>Save results to your gallery when you tap Save</td></tr>
       <tr><td>Internet &amp; network state</td><td>Model downloads (with a warning before large downloads on mobile data), ads, analytics, crash reporting</td></tr>
+      <tr><td>Notifications</td><td>Occasional "Remove ads" sale notifications (see Offer Notifications). Android 13+ and iOS ask first.</td></tr>
       <tr><td>Advertising ID (Android)</td><td>Ads in the free version</td></tr>
       <tr><td>App Tracking (iOS)</td><td>Asks before any ad personalization. Choose "Ask App Not to Track" to decline.</td></tr>
     </table>
@@ -314,7 +337,7 @@
   <div class="section">
     <h2>Security &amp; Third Parties</h2>
     <p>
-      Everything the app sends over the internet (model downloads, analytics, crash reports, ads and
+      Everything the app sends over the internet (model downloads, analytics, crash reports, offer notifications, ads and
       purchases) travels over encrypted HTTPS connections. Your photos are never sent at all.
     </p>
     <p>
