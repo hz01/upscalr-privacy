@@ -148,11 +148,11 @@
 </header>
 
 <main>
-  <p class="updated">Last updated: December 7, 2026</p>
+  <p class="updated">Last updated: December 8, 2026</p>
 
-  <!-- 1. Overview -->
+  <!-- 1. Overview & Controller -->
   <div class="section">
-    <h2>Overview</h2>
+    <h2>Overview &amp; Data Controller</h2>
     <p>
       Upscalr (<strong>com.flexkit.upscalr</strong>) is a photo enhancement app that upscales photos,
       restores faces, colorizes black-and-white photos and removes backgrounds. It is available on
@@ -162,7 +162,10 @@
       Your photos are never sent to any server for processing.
     </p>
     <p>
-      This policy explains what data is collected, why, and how you can control it.
+      Under the EU General Data Protection Regulation (GDPR) and applicable privacy laws, the data controller is:
+      <strong>Hazem Zein (Entrepreneur Individuel — Flexkit)</strong>, SIREN 103 449 328, SIRET 103 449 328 00014,
+      [Business address — fill before publishing], France, reachable at
+      <a href="mailto:teamflexkit@gmail.com">teamflexkit@gmail.com</a>.
     </p>
   </div>
 
@@ -197,9 +200,9 @@
       result is sent to any external AI service.
     </p>
     <p>
-      <strong>Faces:</strong> when face restoration is turned on, the app finds where faces are in
-      the photo only to sharpen them. It does not recognize or identify people, and it does not
-      store or send any face data.
+      <strong>Faces:</strong> when face restoration is turned on, the app detects face regions in
+      the photo strictly on-device to sharpen them. It does not perform biometric identification or
+      face recognition, and it does not store or transmit any face data.
     </p>
   </div>
 
@@ -208,12 +211,12 @@
     <h2>Model Downloads</h2>
     <p>
       Some features (such as face restoration, colorization, background removal and Max detail)
-      need an extra AI model. The first time you use one, the app downloads the model file once from
-      GitHub (raw.githubusercontent.com) and checks it before use. After that the feature works offline.
+      need an extra AI model. The first time you use one or agree to setup, the app downloads the
+      verified model file once from GitHub (raw.githubusercontent.com). After that the feature works offline.
     </p>
     <p>
       These requests transfer model files only. Your photos are never uploaded.
-      Like any internet request, the host can see your IP address and standard request information.
+      Like any internet request, GitHub can see your IP address and standard HTTP request headers.
     </p>
   </div>
 
@@ -221,22 +224,23 @@
   <div class="section">
     <h2>Analytics</h2>
     <p>
-      We use <strong>Firebase Analytics</strong> to collect anonymous usage data to understand
-      how the app is used and improve it. The data collected includes:
+      We use <strong>Firebase Analytics</strong> (Google) to collect pseudonymous usage diagnostics
+      associated with an app-instance identifier (not your name or email) to understand how Upscalr
+      performs and improve it. The data collected includes:
     </p>
     <ul>
-      <li>Feature usage events (e.g. "enhance started", the options chosen, how long processing took)</li>
-      <li>Which processing engine your device used and how fast it was</li>
-      <li>App version and device type (anonymized)</li>
+      <li>Feature usage events (e.g. "enhance started", options chosen, processing duration)</li>
+      <li>Which processing engine your device used and its measured speed</li>
+      <li>App version, device model, OS version and approximate region/language</li>
       <li>Crash and error rates</li>
     </ul>
     <p>
-      Analytics data is aggregated and anonymous. It cannot be used to identify you personally.
-      No photos, file names or image content are included in analytics events.
+      We do not include photos, file names or image content in analytics events. We do not use
+      Firebase Analytics data to identify you personally.
     </p>
     <p>
       Firebase Analytics is governed by Google's privacy policy:
-      <a href="https://policies.google.com/privacy" target="_blank">policies.google.com/privacy</a>
+      <a href="https://policies.google.com/privacy" target="_blank" rel="noopener">policies.google.com/privacy</a>
     </p>
   </div>
 
@@ -244,38 +248,39 @@
   <div class="section">
     <h2>Crash Reporting</h2>
     <p>
-      We use <strong>Firebase Crashlytics</strong> to automatically collect crash reports and
-      non-fatal error reports. These reports help us identify and fix bugs. Reports contain:
+      We use <strong>Firebase Crashlytics</strong> (Google) to collect crash reports and
+      non-fatal error reports. These reports help us diagnose and fix bugs. Reports contain:
     </p>
     <ul>
-      <li>Stack traces and error messages</li>
+      <li>Stack traces, error messages and Crashlytics installation UUID</li>
       <li>Device model, processor and OS version</li>
-      <li>App version</li>
+      <li>App version and recent technical state (e.g. processing engine step)</li>
     </ul>
     <p>
-      Crash reports do not contain your photos or any personal content.
+      Crash reports do not contain your photos or any personal media content.
     </p>
   </div>
 
   <!-- 5b. Offer notifications and sale announcements -->
   <div class="section">
-    <h2>Offer Notifications</h2>
+    <h2>Offer Notifications &amp; Remote Configuration</h2>
     <p>
-      We use <strong>Firebase Cloud Messaging</strong> to send an occasional notification when
-      "Remove ads" is on sale, and <strong>Firebase Remote Config</strong> to know whether a sale is
-      running so the app can announce it. These notifications are only about Upscalr's own offers.
+      We use <strong>Firebase Cloud Messaging</strong> (with Apple Push Notification service on iOS)
+      to send an occasional notification when "Remove ads" is on sale, and <strong>Firebase Remote Config</strong>
+      to check whether a sale is currently running. These notifications are only about Upscalr's own offers.
     </p>
     <ul>
-      <li>On Android they are on unless you turn them off: in Settings &rarr; Offers &amp; discounts,
-        in Android's notification settings (the "Offers" channel), or by not allowing notifications.</li>
-      <li>On iPhone and iPad they are sent only if you say yes, and you can turn them off at any time
-        in Settings &rarr; Offers &amp; discounts or in iOS Settings.</li>
-      <li>People who removed ads do not receive them.</li>
+      <li><strong>Strictly opt-in on both Android and iOS:</strong> Offer notifications are off by default.
+        They are sent only if you explicitly opt in during onboarding, in the in-app prompt, or in
+        <em>Settings &rarr; Offers &amp; discounts</em>.</li>
+      <li>You can turn them off at any time in <em>Settings &rarr; Offers &amp; discounts</em>,
+        in Android's notification channel settings ("Offers"), or in iOS Settings.</li>
+      <li>People who have purchased Remove Ads do not receive sale notifications.</li>
     </ul>
     <p>
-      To deliver them, Firebase gives the app a notification token and subscribes it to a topic for
-      your platform and your phone's language (for example "offers_android_fr"). No photos, account,
-      name or contact details are involved.
+      When enabled, Firebase assigns a push token and subscribes the app to two topics matching your
+      platform and language (for example, <code>offers_android</code> and <code>offers_android_fr</code>).
+      No photos, account, name or contact details are involved.
     </p>
   </div>
 
@@ -284,26 +289,26 @@
     <h2>Advertising</h2>
     <p>
       The free version of Upscalr displays ads served by <strong>Google AdMob</strong>. AdMob
-      may use your device's advertising ID and other signals to show relevant ads.
+      may use your device's advertising ID, IP address, and SKAdNetwork / measurement signals to show
+      and measure ads.
     </p>
     <p>
       Where the law requires it (for example in the EEA, the UK and Switzerland), the app asks for your
-      consent using Google's consent form before personalized ads are shown. You can change your choice
-      at any time in <em>Settings &rarr; Privacy choices</em>.
+      consent using Google's User Messaging Platform (UMP) consent form before showing ads. You can
+      change or withdraw your consent at any time in <em>Settings &rarr; Privacy choices</em>.
     </p>
     <p>
       <strong>On iOS</strong>, the advertising identifier (IDFA) is only accessed if you grant
       permission through Apple's App Tracking Transparency prompt. You can change this at any time in
-      <em>Settings &rarr; Privacy &amp; Security &rarr; Tracking</em>. If you decline, ads are not
-      personalized using your IDFA.
+      <em>Settings &rarr; Privacy &amp; Security &rarr; Tracking</em>. If you decline, IDFA is not used.
     </p>
     <p>
       Purchasing <strong>Remove Ads</strong> from the app permanently disables all advertising.
-      No ad data is collected for premium users.
+      No ad requests are sent for premium users.
     </p>
     <p>
       Google's advertising privacy policy:
-      <a href="https://policies.google.com/technologies/ads" target="_blank">policies.google.com/technologies/ads</a>
+      <a href="https://policies.google.com/technologies/ads" target="_blank" rel="noopener">policies.google.com/technologies/ads</a>
     </p>
   </div>
 
@@ -311,77 +316,99 @@
   <div class="section">
     <h2>In-App Purchases</h2>
     <p>
-      The only purchase available is <strong>Remove Ads</strong> (a one-time lifetime purchase), processed
+      The only purchase available is <strong>Remove Ads</strong> (a one-time non-consumable purchase), processed
       entirely by the <strong>Google Play Store</strong> (Android) or the <strong>Apple App Store</strong> (iOS).
-      Upscalr does not collect or store any payment information. Purchase receipts are verified through
-      the Play Store or App Store.
+      Upscalr does not collect or store any payment card details. Purchase status is verified through
+      Google Play Billing or Apple StoreKit.
     </p>
   </div>
 
-  <!-- 8. Permissions -->
+  <!-- 8. Legal Bases (GDPR) -->
+  <div class="section">
+    <h2>Legal Bases for Processing (GDPR Article 6)</h2>
+    <table>
+      <tr><th>Processing activity</th><th>Legal basis</th></tr>
+      <tr><td>Local photo processing, History storage &amp; Remove Ads entitlement</td><td>Performance of a contract / requested service (Art. 6(1)(b))</td></tr>
+      <tr><td>Model file download &amp; Remote Config sale check</td><td>Legitimate interest in delivering requested features and current offers (Art. 6(1)(f))</td></tr>
+      <tr><td>Opt-in offer notifications (FCM / APNs)</td><td>Your explicit consent (Art. 6(1)(a)) — withdrawable anytime</td></tr>
+      <tr><td>Advertising &amp; ad personalization (AdMob / UMP / ATT)</td><td>Your consent via UMP / ATT where required (Art. 6(1)(a)), or legitimate interest where limited non-personalized ads apply</td></tr>
+      <tr><td>Crashlytics &amp; pseudonymous Analytics diagnostics</td><td>Legitimate interest in app stability, security and performance (Art. 6(1)(f)), or consent where required by local law</td></tr>
+    </table>
+  </div>
+
+  <!-- 9. Permissions -->
   <div class="section">
     <h2>App Permissions</h2>
     <table>
       <tr><th>Permission</th><th>Why it's needed</th></tr>
-      <tr><td>Photos (photo picker)</td><td>Choose the photos to enhance. On Android the system photo picker gives the app only the photos you select. On iOS the app asks for photo access.</td></tr>
-      <tr><td>Camera</td><td>Take a photo to enhance when you tap Camera. On Android your camera app takes the photo; on iOS the app asks for camera access. The photo stays on your device.</td></tr>
-      <tr><td>Add to Photos (iOS) / Storage (Android 9 and older)</td><td>Save results to your gallery when you tap Save</td></tr>
-      <tr><td>Internet &amp; network state</td><td>Model downloads (with a warning before large downloads on mobile data), ads, analytics, crash reporting</td></tr>
-      <tr><td>Notifications</td><td>Occasional "Remove ads" sale notifications (see Offer Notifications). Android 13+ and iOS ask first.</td></tr>
-      <tr><td>Advertising ID (Android)</td><td>Ads in the free version</td></tr>
-      <tr><td>App Tracking (iOS)</td><td>Asks before any ad personalization. Choose "Ask App Not to Track" to decline.</td></tr>
+      <tr><td>Photos (photo picker / library)</td><td>Choose the photos to enhance. On Android the system photo picker gives the app only the photos you select. On iOS the app asks for photo access.</td></tr>
+      <tr><td>Camera</td><td>Take a photo to enhance when you tap Camera. The photo stays on your device.</td></tr>
+      <tr><td>Add to Photos (iOS) / Storage (Android 9 and older)</td><td>Save results to your gallery when you tap Save.</td></tr>
+      <tr><td>Internet &amp; network state</td><td>Model downloads (with a warning before large downloads on mobile data), ads, analytics, crash reporting and opt-in offers.</td></tr>
+      <tr><td>Notifications</td><td>Optional "Remove ads" sale notifications (off until you opt in).</td></tr>
+      <tr><td>Advertising ID (Android) / App Tracking (iOS)</td><td>Ad delivery and attribution in the free version, subject to your consent / ATT choice.</td></tr>
     </table>
   </div>
 
-  <!-- Security & third parties -->
+  <!-- 10. Security, Third Parties & International Transfers -->
   <div class="section">
-    <h2>Security &amp; Third Parties</h2>
+    <h2>Third Parties &amp; International Transfers</h2>
     <p>
-      Everything the app sends over the internet (model downloads, analytics, crash reports, offer notifications, ads and
-      purchases) travels over encrypted HTTPS connections. Your photos are never sent at all.
+      Network requests (model downloads, analytics, crash reports, opt-in notifications, ads and
+      purchases) are encrypted in transit via HTTPS/TLS. Your photos are never transmitted.
     </p>
     <p>
-      The only third parties that receive data are the Google services described above (Firebase,
-      AdMob, Google Play) and, on iOS, Apple for purchases. They handle it under their own privacy
-      policies, which provide the same or stronger protection as this policy. We do not sell your
-      personal data.
+      The third-party providers that process technical data are <strong>Google LLC</strong> (Firebase Analytics,
+      Firebase Crashlytics, Firebase Cloud Messaging, Firebase Remote Config, Google AdMob / UMP, Google Play),
+      <strong>Apple Inc.</strong> (App Store, Apple Push Notification service, SKAdNetwork) on iOS, and
+      <strong>GitHub, Inc.</strong> (hosting downloadable ONNX model files via <code>raw.githubusercontent.com</code>).
+      We do not sell your personal data.
+    </p>
+    <p>
+      Where data is transferred to the United States by Google LLC, Apple Inc., or GitHub, Inc., transfers
+      rely on the <strong>EU–US Data Privacy Framework (DPF)</strong> and/or European Commission
+      <strong>Standard Contractual Clauses (SCCs)</strong>.
     </p>
   </div>
 
-  <!-- 9. Data Retention -->
+  <!-- 11. Data Retention -->
   <div class="section">
     <h2>Data Retention</h2>
     <ul>
-      <li><strong>Local data:</strong> Retained until you delete it from History or uninstall the app (Android or iOS).</li>
-      <li><strong>Downloaded models:</strong> Kept on your device so features work offline; removed when you uninstall the app.</li>
-      <li><strong>Analytics &amp; crash data:</strong> Retained by Google for up to 14 months per
-          Google's standard retention policy.</li>
+      <li><strong>Local data &amp; models:</strong> Retained on your device until you clear History, delete them, or uninstall the app.</li>
+      <li><strong>Crash reports (Firebase Crashlytics):</strong> Retained for <strong>90 days</strong>.</li>
+      <li><strong>Analytics data (Firebase Analytics):</strong> Retained by Google for up to <strong>14 months</strong> per our configured retention setting.</li>
+      <li><strong>Push notification tokens:</strong> Retained while offer notifications are enabled and refreshed or invalidated by OS / FCM when turned off or uninstalled.</li>
     </ul>
   </div>
 
-  <!-- 10. Children -->
+  <!-- 12. Children -->
   <div class="section">
     <h2>Children's Privacy</h2>
     <p>
-      Upscalr is not directed at children under the age of 13. We do not knowingly collect
-      personal information from children under 13. If you believe a child has provided personal
-      information through the app, please contact us so we can delete it.
+      Upscalr is not directed at children under the age of 13 (or the higher digital age of consent in your
+      jurisdiction, up to age 16 in certain EEA states, such as 15 in France). We do not knowingly collect
+      personal data from children without verifiable parental consent. If you believe a child has provided
+      personal data through the app, please contact us so we can address it.
     </p>
   </div>
 
-  <!-- 11. Your Rights -->
+  <!-- 13. Your Rights -->
   <div class="section">
-    <h2>Your Rights</h2>
-    <p>You have the right to:</p>
+    <h2>Your Rights (GDPR Articles 15–22)</h2>
+    <p>Depending on your location, including if you are in the EEA, UK, or Switzerland, you have the right to:</p>
     <ul>
-      <li><strong>Access:</strong> request a copy of data we hold about you.</li>
-      <li><strong>Deletion:</strong> delete your photos and results at any time from History in the app,
-          or email <a href="mailto:teamflexkit@gmail.com">teamflexkit@gmail.com</a> to request full data removal.</li>
-      <li><strong>Portability:</strong> save or share any result from the app in the format you choose.</li>
+      <li><strong>Access:</strong> request information about or a copy of personal data processed about you.</li>
+      <li><strong>Rectification:</strong> request correction of inaccurate data.</li>
+      <li><strong>Erasure:</strong> delete local photos and History directly in the app, or email us to request deletion of applicable service data.</li>
+      <li><strong>Restriction &amp; Objection:</strong> ask to restrict or object to processing based on legitimate interests.</li>
+      <li><strong>Portability:</strong> save or share your enhanced photos directly from the app in JPEG or PNG format.</li>
+      <li><strong>Withdraw consent:</strong> turn off offer notifications in Settings or change ad consent in <em>Settings &rarr; Privacy choices</em> (or iOS Tracking settings) at any time, without affecting prior lawful processing.</li>
+      <li><strong>Lodge a complaint:</strong> file a complaint with a supervisory data protection authority—in France, the <strong>CNIL</strong> (<a href="https://www.cnil.fr" target="_blank" rel="noopener">cnil.fr</a>), or your local EEA/UK authority.</li>
     </ul>
   </div>
 
-  <!-- 12. Age Rating -->
+  <!-- 14. Age Rating -->
   <div class="section">
     <h2>Age Rating</h2>
     <table>
@@ -391,37 +418,36 @@
     </table>
   </div>
 
-  <!-- 13. Changes -->
+  <!-- 15. Changes -->
   <div class="section">
     <h2>Changes to This Policy</h2>
     <p>
-      We may update this privacy policy from time to time. When we do, the "Last updated" date
-      at the top of this page will be revised. We encourage you to review this page periodically.
-      Continued use of the app after changes constitutes acceptance of the updated policy.
+      We may update this privacy policy from time to time. When we do, we will update the "Last updated" date
+      at the top of this page and, where required by applicable law, provide additional notice or ask for
+      your consent before applying material changes.
     </p>
   </div>
 
-  <!-- 14. Contact -->
+  <!-- 16. Contact -->
   <div class="section">
-    <h2>Contact</h2>
+    <h2>Contact &amp; Legal Terms</h2>
     <p>
-      If you have any questions or requests regarding this privacy policy or your data, please
-      contact us at:
+      For privacy questions or to exercise your rights, please contact:
     </p>
     <p>
-      <strong>Email:</strong>
-      <a href="mailto:teamflexkit@gmail.com">teamflexkit@gmail.com</a>
-    </p>
-    <p>
-      <strong>Developer:</strong> Flexkit<br />
-      <strong>App:</strong> Upscalr (com.flexkit.upscalr)
+      <strong>Controller:</strong> Hazem Zein (EI) — Flexkit<br />
+      <strong>SIREN / SIRET:</strong> 103 449 328 / 103 449 328 00014<br />
+      <strong>Address:</strong> [Business address — fill before publishing], France<br />
+      <strong>Email:</strong> <a href="mailto:teamflexkit@gmail.com">teamflexkit@gmail.com</a><br />
+      <strong>App:</strong> Upscalr (com.flexkit.upscalr)<br />
+      <strong>Legal notice &amp; Terms of Use:</strong> <a href="https://flexkit.net/legal/" target="_blank" rel="noopener">flexkit.net/legal/</a>
     </p>
   </div>
 
 </main>
 
 <footer>
-  &copy; 2026 Flexkit. All rights reserved.
+  &copy; 2026 Flexkit (Hazem Zein EI). All rights reserved. · <a href="https://flexkit.net/legal/" target="_blank" rel="noopener">Legal notice &amp; terms</a>
 </footer>
 
 </body>
